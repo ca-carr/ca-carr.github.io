@@ -4,6 +4,7 @@ Personal website of Dr Christopher Carr (Lecturer in Cryptography, Blockchain & 
 
 ## Design principles (non-negotiable unless the owner says otherwise)
 
+- Base text size is deliberately small (0.9375rem); owner asked for smaller text and a small photo.
 - **Hand-written HTML + one CSS file. No JavaScript. No external resources.** No CDNs, web fonts, trackers, analytics, embeds or iframes.
 - Every page carries a Content-Security-Policy meta tag:
   `default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'`.
@@ -20,21 +21,21 @@ The site is split into **academic** and **industry** sides. Keep them separate.
 | Path | Side | Content |
 |---|---|---|
 | [index.html](index.html) | Academic | Bio, two "doors" (Academic / Industry), current projects, interests, contact |
-| [cv/index.html](cv/index.html) | Academic | Posts & education, courses, research list, other research, talks, supervision topics, awards |
 | [publications/index.html](publications/index.html) | Academic | Selected publications grouped by year (`ul.pubs`) |
-| [teaching/index.html](teaching/index.html) | Academic | Modules by institution, supervision note |
+| [teaching/index.html](teaching/index.html) | Academic | Modules by institution, supervision note and sample MSc topics |
 | [industry/index.html](industry/index.html) | Industry | Siignd, Lybell Graphchain, Graphchain AS, Deloitte; industry talks/media |
 | [summary.html](summary.html) | Both | One-page plain summary (owner's own page; lightly styled) |
 | [404.html](404.html) | n/a | Uses **absolute** paths (`/assets/...`) because it is served at arbitrary URLs |
 | [blockchainbook/](blockchainbook/index.html), [blockchain-book/](blockchain-book/index.html) | n/a | Meta-refresh redirects to https://blockchainbook.cacarr.com |
+| [cv/](cv/index.html) | n/a | Redirect to home. The CV page was dropped by the owner (Dec 2026); its full text is in git history (commit `0f01173`). Don't re-add a CV unless asked. |
 | [sitemap.xml](sitemap.xml), [robots.txt](robots.txt) | n/a | SEO. Update `lastmod` and add new pages here. |
-| `assets/style.css`, `assets/favicon.svg`, `assets/img/photo.jpg` | n/a | The only assets. Photo is 900×600, EXIF-stripped. |
+| `assets/style.css`, `assets/favicon.svg`, `assets/img/photo.jpg` | n/a | The only assets. Photo is a 320×320 EXIF-stripped headshot, shown as a small round image floated beside the intro. |
 
 ## Editing conventions
 
 - **Nav and footer are duplicated in every page** (deliberately; no templating). When changing them, update all pages: `grep -l 'site-header' -r --include=*.html .`
   The nav item for the current page gets `aria-current="page"`. The Industry item has `class="industry"` (visual divider).
-- Internal links are **relative** (`../cv/index.html`) so pages work from disk, except in `404.html`.
+- Internal links are **relative** (`../teaching/index.html`) so pages work from disk, except in `404.html`.
 - New page checklist: copy an existing page of the same depth, update `<title>`, description, canonical, nav `aria-current`; add to nav on **all** pages and to `sitemap.xml`.
 - New images: resize (≤ ~1200px wide), strip EXIF, keep under ~150 KB, add `width`/`height` and `alt`.
 - External links: plain `<a href>`; no `target="_blank"` needed.
@@ -47,4 +48,4 @@ The site is split into **academic** and **industry** sides. Keep them separate.
 
 - CBDC paper: publications page says "SSRN 4297921, 2022"; CV says "Heliyon, Elsevier, 16 Dec 2022". Which is correct?
 - Lybell Graphchain title: old home page said "founding member … CEO", old CV said "Founder and Director". Industry page currently says "founder, director and CEO".
-- Talks on the CV include industry talks; a selection is duplicated on the Industry page.
+- Academic talks and awards lived only on the removed CV page; the owner may want some back (e.g. a short Talks section).

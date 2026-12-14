@@ -30,7 +30,7 @@ body {
   padding: 0 1rem;
   background: var(--bg);
   color: var(--text);
-  font: 1.0625rem/1.6 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font: 0.9375rem/1.6 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 }
 
 .wrap { max-width: 44rem; margin: 0 auto; }
@@ -49,7 +49,7 @@ body {
 }
 .site-name {
   font-weight: 650;
-  font-size: 1.15rem;
+  font-size: 1.05rem;
   color: var(--text);
   text-decoration: none;
 }
@@ -77,9 +77,9 @@ body {
 /* Content */
 main { padding-block: 2rem 3rem; }
 
-h1 { font-size: 1.9rem; line-height: 1.2; margin: 0 0 0.25rem; }
-h2 { font-size: 1.3rem; margin: 2.25rem 0 0.5rem; padding-top: 0.25rem; border-top: 1px solid var(--rule); }
-h3 { font-size: 1.05rem; margin: 1.5rem 0 0.25rem; }
+h1 { font-size: 1.6rem; line-height: 1.2; margin: 0 0 0.25rem; }
+h2 { font-size: 1.15rem; margin: 2rem 0 0.5rem; padding-top: 0.25rem; border-top: 1px solid var(--rule); }
+h3 { font-size: 1rem; margin: 1.5rem 0 0.25rem; }
 h1 + .lede, .lede { color: var(--muted); margin-top: 0; }
 
 a { color: var(--accent); text-underline-offset: 0.15em; }
@@ -89,15 +89,22 @@ li { margin-block: 0.3rem; }
 
 img { max-width: 100%; height: auto; }
 
+/* Small round headshot, floated beside the intro */
 .photo {
-  display: block;
-  width: 100%;
-  border-radius: 6px;
-  margin: 1.25rem 0 1.5rem;
+  float: right;
+  width: 7.5rem;
+  height: 7.5rem;
+  border-radius: 50%;
+  object-fit: cover;
+  margin: 0 0 1rem 1.25rem;
 }
+@media (max-width: 30rem) {
+  .photo { width: 5.5rem; height: 5.5rem; margin-left: 1rem; }
+}
+h2 { clear: both; }
 
 .muted { color: var(--muted); }
-.small { font-size: 0.9rem; }
+.small { font-size: 0.875rem; }
 
 /* Publications */
 .pubs li { margin-block: 0.9rem; }
@@ -135,7 +142,7 @@ img { max-width: 100%; height: auto; }
   border-top: 1px solid var(--rule);
   padding-block: 1.25rem 2rem;
   color: var(--muted);
-  font-size: 0.9rem;
+  font-size: 0.85rem;
 }
 .site-footer p { margin: 0.2rem 0; }
 
