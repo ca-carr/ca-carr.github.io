@@ -49,3 +49,12 @@ The site is split into **academic** and **industry** sides. Keep them separate.
 - CBDC paper: the publications page says "SSRN 4297921, 2022"; the old CV said "Heliyon, Elsevier". The owner is unsure, so it stays as SSRN. Don't change it without checking.
 - Graphchain role (settled Dec 2026): the industry heading is just "Graphchain: founder". Graphchain AS (Norway, co-founder and CEO) is still listed separately as a previous role.
 - Academic talks and awards lived only on the removed CV page; the owner may want some back (e.g. a short Talks section).
+
+### Questions parked by the owner (Dec 2026): raise these when relevant, one at a time
+- ATU title: keep "Lecturer, Department of Computing", or add a specialism (and in what wording)?
+- Which ATU campus? The contact line only says "Ireland".
+- Graphchain AS (Norway, co-founder and CEO): keep it as a separate previous role or merge it into "Graphchain: founder"?
+- The Erdős-number "reach out ;)" line on the home page: keep it?
+- Industry in the nav, or only linked from the home page?
+- Who maintains the site going forward, and would a yearly (January) reminder be useful? It would cover the © year, module years and a link check.
+- Post-launch security steps (owner to do): 2FA/passkey on GitHub; Pages "Enforce HTTPS"; verified domain; branch protection on main; registrar lock, 2FA and DNSSEC; a CAA record for letsencrypt.org; check the blockchainbook subdomain isn't dangling; resubmit the sitemap in Search Console.
