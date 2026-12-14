@@ -1,6 +1,6 @@
 # CLAUDE.md for cacarr.com
 
-Personal website of Dr Christopher Carr (Lecturer in Cryptography, Blockchain & Fintech, University of Exeter). Served by **GitHub Pages** from the `main` branch at the custom domain in [CNAME](CNAME) (`cacarr.com`).
+Personal website of Dr Christopher Carr: Lecturer, Department of Computing, Atlantic Technological University (ATU), Ireland, since 2026. Previously Lecturer at the University of Exeter (2022 to 2026), so Exeter is always past tense. Contact email on the site: christopher [dot] carr [at] atu [dot] ie (kept obfuscated). Served by **GitHub Pages** from the `main` branch at the custom domain in [CNAME](CNAME) (`cacarr.com`).
 
 ## Design principles (non-negotiable unless the owner says otherwise)
 
@@ -46,6 +46,6 @@ The site is split into **academic** and **industry** sides. Keep them separate.
 
 ## Known open content questions (ask the owner before "fixing")
 
-- CBDC paper: publications page says "SSRN 4297921, 2022"; CV says "Heliyon, Elsevier, 16 Dec 2022". Which is correct?
-- Lybell Graphchain title: old home page said "founding member … CEO", old CV said "Founder and Director". Industry page currently says "founder, director and CEO".
+- CBDC paper: the publications page says "SSRN 4297921, 2022"; the old CV said "Heliyon, Elsevier". The owner is unsure, so it stays as SSRN. Don't change it without checking.
+- Graphchain role (settled Dec 2026): the industry heading is just "Graphchain: founder". Graphchain AS (Norway, co-founder and CEO) is still listed separately as a previous role.
 - Academic talks and awards lived only on the removed CV page; the owner may want some back (e.g. a short Talks section).
