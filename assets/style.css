@@ -1,0 +1,149 @@
+/* cacarr.com: one small stylesheet, no JavaScript, no external resources. */
+
+:root {
+  --bg: #fdfdfc;
+  --text: #1d1d1f;
+  --muted: #5f6368;
+  --accent: #1a5fb4;
+  --rule: #e3e3e0;
+  --industry: #8a4b08;
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #161618;
+    --text: #e8e8e6;
+    --muted: #a0a3a8;
+    --accent: #7fb0ff;
+    --rule: #34343a;
+    --industry: #f0b36a;
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  padding: 0 1rem;
+  background: var(--bg);
+  color: var(--text);
+  font: 1.0625rem/1.6 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+.wrap { max-width: 44rem; margin: 0 auto; }
+
+/* Header & navigation */
+.site-header {
+  border-bottom: 1px solid var(--rule);
+  padding-block: 1.25rem 0.75rem;
+}
+.site-header .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+}
+.site-name {
+  font-weight: 650;
+  font-size: 1.15rem;
+  color: var(--text);
+  text-decoration: none;
+}
+.site-header nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.site-header nav a { color: var(--muted); text-decoration: none; }
+.site-header nav a:hover,
+.site-header nav a:focus-visible { color: var(--accent); text-decoration: underline; }
+.site-header nav a[aria-current="page"] { color: var(--text); font-weight: 600; }
+/* Visual divider between academic pages and the industry page */
+.site-header nav li.industry {
+  border-left: 1px solid var(--rule);
+  padding-left: 1.1rem;
+}
+@media (max-width: 30rem) {
+  .site-header nav li.industry { border-left: 0; padding-left: 0; }
+}
+
+/* Content */
+main { padding-block: 2rem 3rem; }
+
+h1 { font-size: 1.9rem; line-height: 1.2; margin: 0 0 0.25rem; }
+h2 { font-size: 1.3rem; margin: 2.25rem 0 0.5rem; padding-top: 0.25rem; border-top: 1px solid var(--rule); }
+h3 { font-size: 1.05rem; margin: 1.5rem 0 0.25rem; }
+h1 + .lede, .lede { color: var(--muted); margin-top: 0; }
+
+a { color: var(--accent); text-underline-offset: 0.15em; }
+
+ul, ol { padding-left: 1.25rem; }
+li { margin-block: 0.3rem; }
+
+img { max-width: 100%; height: auto; }
+
+.photo {
+  display: block;
+  width: 100%;
+  border-radius: 6px;
+  margin: 1.25rem 0 1.5rem;
+}
+
+.muted { color: var(--muted); }
+.small { font-size: 0.9rem; }
+
+/* Publications */
+.pubs li { margin-block: 0.9rem; }
+.pubs .title { font-weight: 600; }
+.pubs .venue { font-style: italic; }
+
+/* Cards linking academic vs industry on the home page */
+.doors {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: 1rem;
+  margin: 1.5rem 0;
+}
+.door {
+  border: 1px solid var(--rule);
+  border-top: 3px solid var(--accent);
+  border-radius: 6px;
+  padding: 0.9rem 1rem;
+}
+.door.industry { border-top-color: var(--industry); }
+.door h3 { margin-top: 0; }
+.door p { margin: 0.25rem 0 0; }
+
+.tag {
+  display: inline-block;
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--industry);
+  font-weight: 600;
+}
+
+/* Footer */
+.site-footer {
+  border-top: 1px solid var(--rule);
+  padding-block: 1.25rem 2rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+.site-footer p { margin: 0.2rem 0; }
+
+/* Print: CV and publications print cleanly */
+@media print {
+  :root { --bg: #fff; --text: #000; --muted: #333; --accent: #000; --rule: #bbb; }
+  .site-header nav, .site-footer, .photo { display: none; }
+  a { text-decoration: none; }
+  h2 { break-after: avoid; }
+  li { break-inside: avoid; }
+}

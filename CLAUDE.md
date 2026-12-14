@@ -1,0 +1,50 @@
+# CLAUDE.md for cacarr.com
+
+Personal website of Dr Christopher Carr (Lecturer in Cryptography, Blockchain & Fintech, University of Exeter). Served by **GitHub Pages** from the `main` branch at the custom domain in [CNAME](CNAME) (`cacarr.com`).
+
+## Design principles (non-negotiable unless the owner says otherwise)
+
+- **Hand-written HTML + one CSS file. No JavaScript. No external resources.** No CDNs, web fonts, trackers, analytics, embeds or iframes.
+- Every page carries a Content-Security-Policy meta tag:
+  `default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'`.
+  Inline `style="..."` attributes and `<style>` blocks are **blocked** by this; put all styling in [assets/style.css](assets/style.css).
+  The only `<script>` allowed is the `application/ld+json` data block on the home page (not executed, so the CSP doesn't affect it).
+- No build step, no package manager, no tests, no CI. Edit, commit, push to `main` → live in ~1 minute.
+- `.nojekyll` is present, so GitHub Pages serves files verbatim (`_`-prefixed paths would be served too).
+- History: this replaced an al-folio/Jekyll export in Dec 2026 (branch `minimal-site`). A `polyfill.io` include was removed earlier (`98b84a1`) after that domain's 2024 supply-chain hijack, which is why external scripts are banned.
+
+## Structure
+
+The site is split into **academic** and **industry** sides. Keep them separate.
+
+| Path | Side | Content |
+|---|---|---|
+| [index.html](index.html) | Academic | Bio, two "doors" (Academic / Industry), current projects, interests, contact |
+| [cv/index.html](cv/index.html) | Academic | Posts & education, courses, research list, other research, talks, supervision topics, awards |
+| [publications/index.html](publications/index.html) | Academic | Selected publications grouped by year (`ul.pubs`) |
+| [teaching/index.html](teaching/index.html) | Academic | Modules by institution, supervision note |
+| [industry/index.html](industry/index.html) | Industry | Siignd, Lybell Graphchain, Graphchain AS, Deloitte; industry talks/media |
+| [summary.html](summary.html) | Both | One-page plain summary (owner's own page; lightly styled) |
+| [404.html](404.html) | n/a | Uses **absolute** paths (`/assets/...`) because it is served at arbitrary URLs |
+| [blockchainbook/](blockchainbook/index.html), [blockchain-book/](blockchain-book/index.html) | n/a | Meta-refresh redirects to https://blockchainbook.cacarr.com |
+| [sitemap.xml](sitemap.xml), [robots.txt](robots.txt) | n/a | SEO. Update `lastmod` and add new pages here. |
+| `assets/style.css`, `assets/favicon.svg`, `assets/img/photo.jpg` | n/a | The only assets. Photo is 900×600, EXIF-stripped. |
+
+## Editing conventions
+
+- **Nav and footer are duplicated in every page** (deliberately; no templating). When changing them, update all pages: `grep -l 'site-header' -r --include=*.html .`
+  The nav item for the current page gets `aria-current="page"`. The Industry item has `class="industry"` (visual divider).
+- Internal links are **relative** (`../cv/index.html`) so pages work from disk, except in `404.html`.
+- New page checklist: copy an existing page of the same depth, update `<title>`, description, canonical, nav `aria-current`; add to nav on **all** pages and to `sitemap.xml`.
+- New images: resize (≤ ~1200px wide), strip EXIF, keep under ~150 KB, add `width`/`height` and `alt`.
+- External links: plain `<a href>`; no `target="_blank"` needed.
+- Content is British English ("specialising", "organiser"), `lang="en-GB"`. Keep the owner's voice; never invent or embellish publications, roles, dates or awards. Ask.
+- Footer year is hard-coded (`© 2026`); bump it across all pages each year.
+- Preview: `python3 -m http.server 8000` from the repo root (note: it won't serve the custom 404).
+- Commit messages in this repo are short and informal.
+
+## Known open content questions (ask the owner before "fixing")
+
+- CBDC paper: publications page says "SSRN 4297921, 2022"; CV says "Heliyon, Elsevier, 16 Dec 2022". Which is correct?
+- Lybell Graphchain title: old home page said "founding member … CEO", old CV said "Founder and Director". Industry page currently says "founder, director and CEO".
+- Talks on the CV include industry talks; a selection is duplicated on the Industry page.
